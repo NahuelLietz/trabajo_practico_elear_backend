@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puntaje · Películas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <h1 class="brand">Puntaje</h1>
+    <div id="session" class="session hidden">
+      <span id="userName"></span>
+      <span id="userRole" class="role"></span>
+      <button id="logoutBtn" class="btn btn-ghost" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Acceso -->
+    <section id="authView" class="auth hidden">
+      <div class="auth-card">
+        <div class="tabs" role="tablist">
+          <button id="tabLogin" class="tab active" role="tab" type="button">Ingresar</button>
+          <button id="tabRegister" class="tab" role="tab" type="button">Crear cuenta</button>
+        </div>
+
+        <form id="authForm" novalidate>
+          <label id="nameField" class="field hidden">Nombre
+            <input id="authName" type="text" autocomplete="name">
+          </label>
+          <label class="field">Correo electrónico
+            <input id="authEmail" type="email" autocomplete="email" required>
+          </label>
+          <label class="field">Contraseña
+            <input id="authPassword" type="password" autocomplete="current-password" required>
+          </label>
+          <p id="authError" class="message error hidden" role="alert"></p>
+          <button id="authSubmit" class="btn btn-primary" type="submit">Ingresar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="appView" class="hidden">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar por título" aria-label="Buscar por título">
+        <select id="genreFilter" aria-label="Filtrar por género">
+          <option value="">Todos los géneros</option>
+        </select>
+        <select id="sortBy" aria-label="Ordenar">
+          <option value="recent">Más recientes</option>
+          <option value="rating">Mis mejor puntuadas</option>
+          <option value="year">Año de estreno</option>
+          <option value="title">Título (A–Z)</option>
+        </select>
+        <button id="newFilmBtn" class="btn btn-primary hidden" type="button">Nueva película</button>
+      </div>
+
+      <p id="notice" class="message hidden" role="status"></p>
+      <p class="message">Tus puntuaciones son personales: solo vos las ves.</p>
+
+      <ul id="filmList" class="film-list"></ul>
+      <p id="emptyState" class="empty hidden"></p>
+    </section>
+  </main>
+
+  <dialog id="filmDialog">
+    <form id="filmForm" method="dialog" novalidate>
+      <h2 id="dialogTitle">Nueva película</h2>
+      <label class="field">Título
+        <input id="filmTitle" type="text" maxlength="150" required>
+      </label>
+      <div class="row">
+        <label class="field">Año de estreno
+          <input id="filmYear" type="number" min="1888" required>
+        </label>
+        <label class="field">Género
+          <select id="filmGenre" required></select>
+        </label>
+      </div>
+      <div class="field">
+        <label for="filmImage">Afiche (JPG, PNG, WEBP o GIF)</label>
+        <input id="filmImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <img id="imagePreview" class="image-preview hidden" alt="Vista previa del afiche">
+        <label id="removeImageRow" class="check hidden">
+          <input id="removeImage" type="checkbox"> Quitar la imagen actual
+        </label>
+      </div>
+      <p id="dialogError" class="message error hidden" role="alert"></p>
+      <div class="dialog-actions">
+        <button id="cancelDialog" class="btn btn-ghost" type="button">Cancelar</button>
+        <button id="saveFilm" class="btn btn-primary" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/app.js"></script>
+</body>
+
+</html>
