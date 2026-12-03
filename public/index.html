@@ -9,16 +9,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/NF.svg">
+  
 </head>
 
 <body>
   <header class="topbar">
-    <h1 class="brand">Puntaje</h1>
+    <h1 class="brand">Nahuel Films</h1>
     <div id="session" class="session hidden">
       <span id="userName"></span>
       <span id="userRole" class="role"></span>
       <button id="logoutBtn" class="btn btn-ghost" type="button">Cerrar sesión</button>
     </div>
+    
   </header>
 
   <main>
@@ -55,7 +58,7 @@
         </select>
         <select id="sortBy" aria-label="Ordenar">
           <option value="recent">Más recientes</option>
-          <option value="rating">Mis mejor puntuadas</option>
+          <option value="rating">Mejor puntuadas</option>
           <option value="year">Año de estreno</option>
           <option value="title">Título (A–Z)</option>
         </select>
@@ -63,13 +66,15 @@
       </div>
 
       <p id="notice" class="message hidden" role="status"></p>
-      <p class="message">Tus puntuaciones son personales: solo vos las ves.</p>
+      <p id="readonlyNote" class="message hidden">Solo un administrador puede cargar, editar, borrar y puntuar películas.</p>
 
       <ul id="filmList" class="film-list"></ul>
       <p id="emptyState" class="empty hidden"></p>
+      
     </section>
+    
   </main>
-
+ 
   <dialog id="filmDialog">
     <form id="filmForm" method="dialog" novalidate>
       <h2 id="dialogTitle">Nueva película</h2>
@@ -84,6 +89,11 @@
           <select id="filmGenre" required></select>
         </label>
       </div>
+      <label class="field">Puntuación
+        <select id="filmRating">
+          <option value="">Sin puntuar</option>
+        </select>
+      </label>
       <div class="field">
         <label for="filmImage">Afiche (JPG, PNG, WEBP o GIF)</label>
         <input id="filmImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
@@ -99,8 +109,10 @@
       </div>
     </form>
   </dialog>
-
+  <button id="btn-subir" title="Volver arriba">↑</button>
   <script src="/js/app.js"></script>
+  <script src="/js/btn_subir.js"></script>
+   
 </body>
 
 </html>
