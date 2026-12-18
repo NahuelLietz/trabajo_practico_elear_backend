@@ -1,6 +1,6 @@
 import { env } from "./config/env.js"
 import { connectMongoDb } from "./config/connectMongoDb.js"
-import { app } from "./app.js"
+import  app from "./app.js"
 
 let isConnected = false
 

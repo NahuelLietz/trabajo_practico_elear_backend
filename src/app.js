@@ -26,4 +26,4 @@ app.use("/films", authMiddleware, filmsRouter)
 app.use(notFoundMiddleware)
 app.use(errorMiddleware)
 
-export { app }
+export default app
