@@ -1,13 +1,14 @@
 import mongoose from "mongoose"
 
-const connectMongoDb = async (uri) => {
-  try {
-    await mongoose.connect(uri)
-    console.log("Conectado a MongoDb")
-  } catch (error) {
-    console.error("No se pudo conectar a MongoDb:", error.message)
-    process.exit(1)
-  }
-}
+export const connectMongoDb = async (uri) => {
+  if (mongoose.connection.readyState === 1) return
 
-export { connectMongoDb }
+  if (!uri) {
+    throw new Error("Falta la variable de entorno URI_DB")
+  }
+
+  await mongoose.connect(uri, {
+    serverSelectionTimeoutMS: 5000,
+  })
+  console.log("Conectado a MongoDB Atlas")
+}
