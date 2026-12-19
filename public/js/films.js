@@ -19,7 +19,7 @@ const buildScore = (rating) => {
 
   const bulbs = create("div", "bulbs")
   bulbs.setAttribute("aria-hidden", "true")
-  for (let i = 1; i <= 10; i++) bulbs.append(create("span", i <= (rating || 0) ? "bulb on" : "bulb"))
+  for (let i = 1; i <= 10; i ++) bulbs.append(create("span", i <= (rating || 0) ? "bulb on" : "bulb"))
   score.append(bulbs)
 
   score.append(create("div", "score-label", rating ? "tu puntaje" : "sin puntuar"))
@@ -32,18 +32,40 @@ const buildRating = (film) => {
   block.append(create("div", "rate-label", "Tu puntuación"))
 
   const row = create("div", "rate-row")
-  for (let n = 1; n <= 10; n++) {
-    const active = film.myRating === n
-    const button = create("button", active ? "rate-btn active" : "rate-btn", String(n))
-    button.type = "button"
-    button.setAttribute("aria-label", `Puntuar ${film.title} con ${n}`)
-    button.setAttribute("aria-pressed", String(active))
-    // Tocar tu puntuación actual la quita
-    button.addEventListener("click", () => rateFilm(film, active ? null : n))
-    row.append(button)
+  const input = create("input", "rate-input")
+  input.type = "number"
+  input.min = "1"
+  input.max = "10"
+  input.step = "0.5"
+  input.placeholder = "1-10"
+  input.value = film.myRating ?? ""
+  input.setAttribute("aria-label", `Puntuar ${film.title} de 1 a 10`)
+
+  const save = () => {
+    const raw = input.value.trim()
+    if (raw === "") {
+      rateFilm(film, null)
+      return
+    }
+    const n = Number(raw)
+    if (!Number.isNaN(n) && n >= 1 && n <= 10) {
+      rateFilm(film, n)
+    } else {
+      input.value = film.myRating ?? ""
+    }
   }
+
+  input.addEventListener("change", save)
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      input.blur()
+    }
+  })
+
+  row.append(input)
   block.append(row)
   return block
+
 }
 
 // Editar y borrar películas: solo administrador

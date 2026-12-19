@@ -10,11 +10,13 @@ const el = {
   rest: $("#averagesRest"),
   more: $("#averagesMore"),
   empty: $("#averagesEmpty"),
-  toggle: $("#averagesToggle")
+  toggle: $("#averagesToggle"),
+  collapse: $("#averagesCollapse"),
+  body: $("#averagesBody")
 }
 
 let expanded = false
-
+let collapsed = false
 // 8.5 → "8,5" · 10 → "10" · sin votos → "–"
 export const formatAverage = (average) => (average === null ? "–" : String(average).replace(".", ","))
 
@@ -90,7 +92,14 @@ export const loadAverages = async () => {
     hide(el.toggle)
   }
 }
-
+const setCollapsed = (value) => {
+  collapsed = value
+  el.body.classList.toggle("open", !collapsed)
+  el.body.inert = collapsed
+  el.collapse.setAttribute("aria-expanded", String(!collapsed))
+  el.collapse.setAttribute("aria-label", collapsed ? "Mostrar promedios" : "Minimizar promedios")
+}
 export const initAverages = () => {
   el.toggle.addEventListener("click", () => setExpanded(!expanded))
+  el.collapse.addEventListener("click", () => setCollapsed(!collapsed))
 }

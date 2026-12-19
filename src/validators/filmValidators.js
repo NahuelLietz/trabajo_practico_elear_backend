@@ -3,8 +3,7 @@ import { GENRES } from "../constants/index.js"
 
 const ratingField = z
   .number({ error: "La puntuación debe ser un número" })
-  .int("La puntuación debe ser un número entero")
-  .min(1, "La puntuación mínima es 1")
+  .min(0.5, "La puntuación mínima es 0.5")
   .max(10, "La puntuación máxima es 10")
 
 const filmSchema = z.object({

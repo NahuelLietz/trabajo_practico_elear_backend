@@ -50,21 +50,36 @@
     <!-- Catálogo -->
     <div id="appView" class="layout hidden">
       <!-- Promedios (panel lateral) -->
+      <!-- Promedios (panel lateral) -->
       <aside class="averages" aria-labelledby="averagesTitle">
-        <h2 id="averagesTitle" class="averages-title">Promedios</h2>
-        <p class="averages-sub">Promedio de todos los usuarios</p>
-
-        <ol id="averagesTop" class="avg-list"></ol>
-        <p id="averagesEmpty" class="averages-empty hidden"></p>
-
-        <div id="averagesMore" class="avg-more" inert>
-          <div class="avg-more-inner">
-            <ol id="averagesRest" class="avg-list"></ol>
-          </div>
+        <div class="averages-header">
+          <h2 id="averagesTitle" class="averages-title">Promedios</h2>
+          <button id="averagesCollapse" class="btn-collapse" type="button"
+            aria-expanded="true" aria-controls="averagesBody" aria-label="Minimizar promedios">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
         </div>
 
-        <button id="averagesToggle" class="btn btn-ghost averages-toggle hidden" type="button"
-          aria-expanded="false" aria-controls="averagesMore">Ver todas las películas</button>
+        <div id="averagesBody" class="avg-more open">
+          <div class="avg-more-inner">
+            <p class="averages-sub">Promedio de todos los usuarios</p>
+
+            <ol id="averagesTop" class="avg-list"></ol>
+            <p id="averagesEmpty" class="averages-empty hidden"></p>
+
+            <div id="averagesMore" class="avg-more" inert>
+              <div class="avg-more-inner">
+                <ol id="averagesRest" class="avg-list"></ol>
+              </div>
+            </div>
+
+            <button id="averagesToggle" class="btn btn-ghost averages-toggle hidden" type="button"
+              aria-expanded="false" aria-controls="averagesMore">Ver todas las películas</button>
+          </div>
+        </div>
       </aside>
 
       <section class="catalog">

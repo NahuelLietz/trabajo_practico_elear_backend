@@ -225,7 +225,7 @@ input, select {
 
 .rate-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .rate-label { font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
-.rate-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.rate-row { display: flex; flex-wrap: wrap; gap: 5px; width: 80px; }
 
 .rate-btn {
   font: inherit;
@@ -346,4 +346,41 @@ dialog h2 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 
   .score-value { font-size: 2rem; }
   .poster { width: 64px; }
   .row { flex-direction: column; gap: 0; }
+}
+.averages-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn-collapse {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-collapse:hover {
+  border-color: var(--ink);
+}
+
+.btn-collapse svg {
+  transition: transform 0.25s ease;
+}
+
+/* Cuando está minimizado, la flecha apunta hacia arriba o a la derecha */
+.btn-collapse[aria-expanded="false"] svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avg-more, .btn-collapse svg { transition: none; }
 }
